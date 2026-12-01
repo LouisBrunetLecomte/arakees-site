@@ -3,18 +3,18 @@
   --ink: #0b2230;
   --text: #3d5562;
   --muted: #6b8592;
-  --line: #e3ecef;
-  --bg: #ffffff;
-  --soft: #f5f9fa;
+  --line: #dde6e9;
+  --bg: #eef2f3;
+  --soft: #e6ecee;
   --brand: #1f5f7a;
   --brand-2: #174a60;
   --mint: #2fb39a;
   --mint-soft: #e4f6f1;
   --navy: #0a1c27;
   --navy-2: #102a38;
-  --card: #ffffff;
-  --hdr: rgba(255,255,255,.86);
-  --bar: #f3f6f7;
+  --card: #f7f9f9;
+  --hdr: rgba(238,242,243,.86);
+  --bar: #e8eef0;
   --mint-ink: #1e7a68;
   --radius: 16px;
   --shadow: 0 30px 80px -30px rgba(11, 34, 48, .35), 0 8px 24px -12px rgba(11, 34, 48, .18);
@@ -314,9 +314,14 @@ html.intro-on .hdr .brand { visibility: hidden; }
 [data-theme="dark"] .btn-ghost:hover, [data-theme="dark"] .card:hover { border-color: #2a4a5c; }
 [data-theme="dark"] .tools span { border-color: #2a4555; }
 [data-theme="dark"] .frame .bar i { background: #2a4757; }
+.frame img { filter: brightness(.96); }
 [data-theme="dark"] .frame img { filter: brightness(.88); } /* light product screenshots, softened */
 [data-theme="dark"] .hero::before, [data-theme="dark"] .phero::before { opacity: .7; }
-html { transition: background-color .3s; }
+/* Theme change: the new theme spreads in a circle from the switch (View Transitions), else a quick colour fade */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal .65s cubic-bezier(.65,0,.35,1); }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); } to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 100%) var(--ty, 0)); } }
+html.theme-fade, html.theme-fade * { transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important; }
 
 /* Theme switch */
 .theme { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .2s, transform .2s; }

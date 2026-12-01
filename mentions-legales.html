@@ -25,15 +25,15 @@
 <meta name="twitter:title" content="Legal notice · Arakees">
 <meta name="twitter:description" content="Legal notice for the Arakees website (arakees.com).">
 <meta name="twitter:image" content="https://www.arakees.com/assets/og-arakees.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#eef2f3">
 <script>/* theme before first paint: saved choice, else the system setting */
 (function () { var t; try { t = localStorage.getItem('arakees.theme'); } catch (e) {}
   t = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#ffffff'; })();</script>
+  document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#eef2f3'; })();</script>
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/planet-2k.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.arakees.com/#org", "name": "Arakees", "url": "https://www.arakees.com/", "logo": "https://www.arakees.com/assets/arakees-mark-512.png", "description": "All-in-one platform for independent consultants and coaches: website, online booking, client portal, proposals and invoicing."}, {"@type": "WebSite", "@id": "https://www.arakees.com/#site", "url": "https://www.arakees.com/", "name": "Arakees", "inLanguage": "en", "publisher": {"@id": "https://www.arakees.com/#org"}}, {"@type": "WebPage", "@id": "https://www.arakees.com/mentions-legales#page", "url": "https://www.arakees.com/mentions-legales", "name": "Legal notice · Arakees", "description": "Legal notice for the Arakees website (arakees.com).", "inLanguage": "en", "isPartOf": {"@id": "https://www.arakees.com/#site"}, "primaryImageOfPage": "https://www.arakees.com/assets/og-arakees.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.arakees.com/"}, {"@type": "ListItem", "position": 2, "name": "Legal notice", "item": "https://www.arakees.com/mentions-legales"}]}]}</script>
 </head>
 <body>
@@ -88,11 +88,24 @@
   const root = document.documentElement, tb = document.getElementById('themeBtn');
   const label = () => tb.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   label();
+  const apply = t => {
+    root.dataset.theme = t; label();
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#eef2f3';
+    try { localStorage.setItem('arakees.theme', t); } catch (e) {}
+  };
   tb.addEventListener('click', () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = t; label();
-    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#ffffff';
-    try { localStorage.setItem('arakees.theme', t); } catch (e) {}
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(t);
+    if (document.startViewTransition) {
+      // the new theme grows in a circle from the switch
+      const r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      root.style.setProperty('--tx', x + 'px'); root.style.setProperty('--ty', y + 'px');
+      root.style.setProperty('--tr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+      document.startViewTransition(() => apply(t));
+    } else {
+      root.classList.add('theme-fade'); apply(t);
+      setTimeout(() => root.classList.remove('theme-fade'), 500);
+    }
   });
   // Email address assembled in the browser: readable by people, absent from the HTML for bots.
   document.querySelectorAll('.eml').forEach(el => { const a = document.createElement('a'); a.href = 'mailto:' + el.dataset.u + '@' + el.dataset.d; a.textContent = el.dataset.u + '@' + el.dataset.d; el.replaceWith(a); });
