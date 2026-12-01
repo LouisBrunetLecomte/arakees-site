@@ -26,10 +26,14 @@
 <meta name="twitter:description" content="Arakees pricing: Essential, Pro and Firm plans. A one-time setup from €990 including a lifetime licence, then Arakees Care from €49 a month. No per-user fees.">
 <meta name="twitter:image" content="https://www.arakees.com/assets/og-arakees.png">
 <meta name="theme-color" content="#ffffff">
+<script>/* theme before first paint: saved choice, else the system setting */
+(function () { var t; try { t = localStorage.getItem('arakees.theme'); } catch (e) {}
+  t = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#ffffff'; })();</script>
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/planet-2k.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.arakees.com/#org", "name": "Arakees", "url": "https://www.arakees.com/", "logo": "https://www.arakees.com/assets/arakees-mark-512.png", "description": "All-in-one platform for independent consultants and coaches: website, online booking, client portal, proposals and invoicing."}, {"@type": "WebSite", "@id": "https://www.arakees.com/#site", "url": "https://www.arakees.com/", "name": "Arakees", "inLanguage": "en", "publisher": {"@id": "https://www.arakees.com/#org"}}, {"@type": "WebPage", "@id": "https://www.arakees.com/pricing#page", "url": "https://www.arakees.com/pricing", "name": "Pricing · Arakees", "description": "Arakees pricing: Essential, Pro and Firm plans. A one-time setup from €990 including a lifetime licence, then Arakees Care from €49 a month. No per-user fees.", "inLanguage": "en", "isPartOf": {"@id": "https://www.arakees.com/#site"}, "primaryImageOfPage": "https://www.arakees.com/assets/og-arakees.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "A one-time setup from €990, which includes your lifetime licence and can be paid in three instalments, then Arakees Care from €49 a month. Every plan includes every module, with no per-user fees."}}, {"@type": "Question", "name": "Can I change plans later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every plan already includes every module. You can move to a higher plan at any time and only pay the difference in setup."}}, {"@type": "Question", "name": "What happens if I stop the subscription?", "acceptedAnswer": {"@type": "Answer", "text": "You keep your licence and receive a full export of your data. Your platform is paused, and you can bring it back without buying a new licence."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.arakees.com/"}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://www.arakees.com/pricing"}]}]}</script>
 </head>
 <body>
@@ -39,6 +43,7 @@
     <nav class="nav" aria-label="Main navigation"><a href="/product">Product</a><a href="/solutions">Solutions</a><a href="/care">Care</a><a href="/how-it-works">How it works</a><a href="/pricing" class="on">Pricing</a><a href="/contact">Contact us</a></nav>
     <a class="btn btn-primary btn-sm" href="/pricing">Get started</a>
     <nav class="mnav" aria-label="Quick links"><a href="/pricing">Pricing</a><a href="/contact">Contact us</a></nav>
+    <button class="theme" type="button" id="themeBtn" aria-label="Switch to dark mode"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </header>
 <main>
@@ -71,6 +76,16 @@
   const hdr = document.getElementById('hdr'), frame = document.getElementById('heroFrame');
   const onScroll = () => { hdr.classList.toggle('scrolled', scrollY > 8); if (frame) frame.style.setProperty('--tilt', Math.max(0, 10 - scrollY / 40) + 'deg'); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // light / dark switch, remembered on this device
+  const root = document.documentElement, tb = document.getElementById('themeBtn');
+  const label = () => tb.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  tb.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; label();
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#06121a' : '#ffffff';
+    try { localStorage.setItem('arakees.theme', t); } catch (e) {}
+  });
   // Email address assembled in the browser: readable by people, absent from the HTML for bots.
   document.querySelectorAll('.eml').forEach(el => { const a = document.createElement('a'); a.href = 'mailto:' + el.dataset.u + '@' + el.dataset.d; a.textContent = el.dataset.u + '@' + el.dataset.d; el.replaceWith(a); });
 })();
